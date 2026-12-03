@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Career Copilot
 
 A MERN-style career preparation app for students and job seekers. The React frontend connects to the Express/Mongoose API for registration and login, dashboard history, resume analysis, job matching, interview feedback, and career chat.
@@ -53,3 +54,6 @@ Protected routes use `Authorization: Bearer <token>`.
 Visitors first see a public landing page with sign-in and account creation options. New accounts verify their email with a six-digit code that expires after 10 minutes; codes are stored as hashes and limited to five attempts. The interface supports light and dark themes. Resume review, job matching, adaptive mock interview questions and feedback, and career chat call Gemini from the backend. The mock interviewer speaks with browser speech synthesis; voice answers are recorded in the browser and transcribed by Gemini on the backend, with typing as a fallback. The recording is held in memory and not stored by this app. The API key stays on the server and Gemini interaction storage is disabled. Resume review accepts PDF/DOCX uploads; text is extracted in memory and the original file is not stored. Logout asks for confirmation first.
 
 The skill roadmap is generated for a selected target role and uses missing skills from the latest matching job analysis when available. It is saved per account, and skill progress can be marked as not started, in progress, or completed.
+=======
+# group-Project-carrerCopilot
+>>>>>>> f758fe24d8429a1682e74d5d935946c2e0e95089
