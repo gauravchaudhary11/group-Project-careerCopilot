@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "server": "nodemon --watch backend --watch .env --ext js,json,env backend/server.js"
+    "server": "nodemon --watch backend --watch .env --ext js,json,env backend/server.js",
+    "build": "vite build"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
