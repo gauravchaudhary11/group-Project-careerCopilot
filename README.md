@@ -5,8 +5,8 @@ A MERN-style career preparation app for students and job seekers. The React fron
 
 ## Run locally
 
-1. Install Node.js 20+ and MongoDB, then start MongoDB. Node.js 20+ is required by the current Nodemailer release used for SMTP email delivery.
-2. Create `.env` in this project root. Set `PORT=5000`, `MONGODB_URI`, a private `JWT_SECRET`, `GEMINI_API_KEY`, and SMTP settings (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`; optionally `SMTP_FROM`) for verification email. The default model is `gemini-3.8-flash`; overload fallback models are configured by `GEMINI_FALLBACK_MODELS`.
+1. Install Node.js and MongoDB, then start MongoDB.
+2. Create `.env` in this project root. Set `PORT=5000`, `MONGODB_URI`, a private `JWT_SECRET`, and `GEMINI_API_KEY`. The default model is `gemini-3.8-flash`; overload fallback models are configured by `GEMINI_FALLBACK_MODELS`.
 3. Run `npm install` once.
 4. In one terminal at the project root, run `npm run server`.
 5. In another terminal at the project root, run `npm run dev` and open the Vite URL, usually `http://localhost:5173`. The frontend API defaults to `http://localhost:5000/api`; set `VITE_API_URL` in the root `.env` if your backend uses a different port.
@@ -15,7 +15,7 @@ A MERN-style career preparation app for students and job seekers. The React fron
 ## Included API
 
 - `GET /api/health`
-- `POST /api/auth/register`, `POST /api/auth/verify-email`, `POST /api/auth/resend-verification`, `POST /api/auth/login`
+- `POST /api/auth/register`, `POST /api/auth/login`
 - `GET /api/me`, `PATCH /api/me`
 - `GET /api/dashboard`
 - `GET /api/roadmap`

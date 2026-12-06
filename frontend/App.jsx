@@ -30,9 +30,6 @@ export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('careerTheme') || 'light');
   const [authMode, setAuthMode] = useState('login');
   const [auth, setAuth] = useState({ name: '', email: '', password: '' });
-  const [verificationPending, setVerificationPending] = useState(false);
-  const [otp, setOtp] = useState('');
-  const [authNotice, setAuthNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [active, setActive] = useState('Overview');
@@ -84,34 +81,15 @@ export default function App() {
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
   const themeToggle = <ThemeToggle theme={theme} onToggle={() => setTheme(theme === 'light' ? 'dark' : 'light')} />;
-  const openAuth = mode => { setAuthMode(mode); setAuth({ name: '', email: '', password: '' }); setVerificationPending(false); setOtp(''); setAuthNotice(''); setError(''); setPublicView('auth'); };
+  const openAuth = mode => { setAuthMode(mode); setAuth({ name: '', email: '', password: '' }); setError(''); setPublicView('auth'); };
   const signIn = async event => {
     event.preventDefault(); setBusy(true); setError('');
     try {
       const data = await request(authMode === 'login' ? '/auth/login' : '/auth/register', { method: 'POST', body: JSON.stringify(auth) });
-      if (data.verificationRequired) {
-        setVerificationPending(true); setOtp(''); setAuthNotice(data.message || 'A verification code was sent to your email.');
-        setAuth(current => ({ ...current, password: '' }));
-      } else { localStorage.setItem('careerToken', data.token); setToken(data.token); setUser(data.user); }
+      localStorage.setItem('careerToken', data.token); setToken(data.token); setUser(data.user);
     } catch (e) {
-      if (e.verificationRequired) setVerificationPending(true);
       setError(e.message);
     } finally { setBusy(false); }
-  };
-  const verifyEmail = async event => {
-    event.preventDefault(); setBusy(true); setError(''); setAuthNotice('');
-    try {
-      const data = await request('/auth/verify-email', { method: 'POST', body: JSON.stringify({ email: auth.email, code: otp }) });
-      if (!data.token) throw new Error(data.message || 'Your email is already verified. Please sign in.');
-      localStorage.setItem('careerToken', data.token); setToken(data.token); setUser(data.user); setVerificationPending(false); setOtp('');
-    } catch (e) { setError(e.message); } finally { setBusy(false); }
-  };
-  const resendVerification = async () => {
-    setBusy(true); setError(''); setAuthNotice('');
-    try {
-      const data = await request('/auth/resend-verification', { method: 'POST', body: JSON.stringify({ email: auth.email }) });
-      setAuthNotice(data.message || 'If the account needs verification, a new code was sent.'); setOtp('');
-    } catch (e) { setError(e.message); } finally { setBusy(false); }
   };
   const signOut = () => {
     if (!window.confirm('Are you sure you want to log out?')) return;
@@ -175,7 +153,7 @@ export default function App() {
   const recordAnswer = () => toggleRecording({ onTranscript: transcript => setAnswer(value => `${value}${value.trim() ? ' ' : ''}${transcript}`), onBusy: setBusy, onError: setError });
 
   if (!token && publicView === 'landing') return <Suspense fallback={<div className="auth-page" />}><LandingPage themeToggle={themeToggle} onSignIn={() => openAuth('login')} onRegister={() => openAuth('register')} /></Suspense>;
-  if (!token) return <Suspense fallback={<div className="auth-page" />}><AuthPage themeToggle={themeToggle} mode={authMode} auth={auth} setAuth={setAuth} busy={busy} error={error} notice={authNotice} verificationPending={verificationPending} otp={otp} setOtp={setOtp} onSubmit={signIn} onVerify={verifyEmail} onResend={resendVerification} onHome={() => setPublicView('landing')} onSwitch={() => openAuth(authMode === 'login' ? 'register' : 'login')} /></Suspense>;
+  if (!token) return <Suspense fallback={<div className="auth-page" />}><AuthPage themeToggle={themeToggle} mode={authMode} auth={auth} setAuth={setAuth} busy={busy} error={error} onSubmit={signIn} onHome={() => setPublicView('landing')} onSwitch={() => openAuth(authMode === 'login' ? 'register' : 'login')} /></Suspense>;
   if (!user) return <div className="auth-page"><div className="auth-card">Loading your workspace…</div></div>;
   const name = user.name?.split(' ')[0] || 'there';
   const currentNav = NAV.find(item => item[1] === active);
